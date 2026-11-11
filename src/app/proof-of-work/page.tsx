@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { media } from "@/lib/media";
 import VideoPlayer from "@/components/VideoPlayer";
 
 export default function ProofOfWork() {
@@ -167,7 +168,7 @@ export default function ProofOfWork() {
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/ailens-mockup.png"
+              src={media("/ailens-mockup.png")}
               alt="AILens Diagnostic Engine"
               style={{
                 width: "100%",
@@ -229,9 +230,9 @@ export default function ProofOfWork() {
           marginRight: "-64px" /* Bleed off right edge */
         }}>
           {mounted && [
-            "/final-ugc-1775016828920-528968ac-aff1-43a2-bc0f-aaa62f8b8ad8 (1).mp4",
-            "/ugc-video (5).mp4",
-            "/final-ugc-1775019503338-e9f3798b-1782-4d2b-9c29-d917b595f73c.mp4"
+            media("/final-ugc-1775016828920-528968ac-aff1-43a2-bc0f-aaa62f8b8ad8 (1).mp4"),
+            media("/ugc-video (5).mp4"),
+            media("/final-ugc-1775019503338-e9f3798b-1782-4d2b-9c29-d917b595f73c.mp4")
           ].map((src, idx) => (
             <div key={idx} style={{
               flex: "0 0 auto",
@@ -357,7 +358,7 @@ export default function ProofOfWork() {
             }}>
               <span style={{ fontSize: "12px", color: "#666", textTransform: "uppercase", letterSpacing: "1.5px", fontWeight: "600" }}>01. avatars</span>
               <div style={{ display: "flex", gap: "12px" }}>
-                {["/avatar2.jpg", "/avatar3.jpg", "/avatr.jpg"].map((src, idx) => (
+                {[media("/avatar2.jpg"), media("/avatar3.jpg"), media("/avatr.jpg")].map((src, idx) => (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img key={idx} src={src} alt={`avatar ${idx + 1}`} className="pow-image-tile" style={{
                     width: "80px",
@@ -389,7 +390,7 @@ export default function ProofOfWork() {
             }}>
               <span style={{ fontSize: "12px", color: "#666", textTransform: "uppercase", letterSpacing: "1.5px", fontWeight: "600" }}>02. try-on</span>
               <div style={{ display: "flex", gap: "12px" }}>
-                {["/result_0_1775473210676.jpg", "/result_1_1775473213552.jpg", "/result_2_1775473215635.jpg"].map((src, idx) => (
+                {[media("/result_0_1775473210676.jpg"), media("/result_1_1775473213552.jpg"), media("/result_2_1775473215635.jpg")].map((src, idx) => (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img key={idx} src={src} alt={`try-on ${idx + 1}`} className="pow-image-tile" style={{
                     width: "80px",
@@ -421,7 +422,7 @@ export default function ProofOfWork() {
             }}>
               <span style={{ fontSize: "12px", color: "#666", textTransform: "uppercase", letterSpacing: "1.5px", fontWeight: "600" }}>03. poses</span>
               <div style={{ display: "flex", gap: "12px" }}>
-                {["/pose.jpg", "/pose2.jpg", "/pose3.jpg"].map((src, idx) => (
+                {[media("/pose.jpg"), media("/pose2.jpg"), media("/pose3.jpg")].map((src, idx) => (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img key={idx} src={src} alt={`pose ${idx + 1}`} className="pow-image-tile" style={{
                     width: "80px",
@@ -453,7 +454,7 @@ export default function ProofOfWork() {
             }}>
               <span style={{ fontSize: "12px", color: "#666", textTransform: "uppercase", letterSpacing: "1.5px", fontWeight: "600" }}>04. finalize</span>
               <div style={{ display: "flex", gap: "12px" }}>
-                {["/result_0_1775472856839.jpg"].map((src, idx) => (
+                {[media("/result_0_1775472856839.jpg")].map((src, idx) => (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img key={idx} src={src} alt={`accessory ${idx + 1}`} className="pow-image-tile" style={{
                     width: "80px",
@@ -480,7 +481,7 @@ export default function ProofOfWork() {
               gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
               gap: "24px"
             }}>
-              {["/result_0_1775473210676.jpg", "/result_1_1775473213552.jpg", "/result_2_1775473215635.jpg", "/result_0_1775472856839.jpg"].map((src, idx) => (
+              {[media("/result_0_1775473210676.jpg"), media("/result_1_1775473213552.jpg"), media("/result_2_1775473215635.jpg"), media("/result_0_1775472856839.jpg")].map((src, idx) => (
                 <div key={idx} style={{
                   borderRadius: "24px",
                   overflow: "hidden",
@@ -583,7 +584,7 @@ export default function ProofOfWork() {
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/campaign-hub-sheet.png"
+              src={media("/campaign-hub-sheet.png")}
               alt="Campaign Hub Sheet Synchronization"
               style={{
                 width: "100%",
@@ -741,7 +742,7 @@ export default function ProofOfWork() {
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/flowdesk-ui.png"
+              src={media("/flowdesk-ui.png")}
               alt="FlowDesk (ASTRA) Admin Intelligence UI"
               style={{
                 width: "100%",

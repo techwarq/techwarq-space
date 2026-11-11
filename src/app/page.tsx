@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { media } from "@/lib/media";
 
 /* ------------------------------------------------------------------ */
 /* DATA                                                                 */
@@ -34,14 +35,14 @@ interface Win { intro: string; scores: [string, string][]; lines: string[]; asid
 
 const UGC_CLIPS: Clip[] = [
   {
-    src: "/final-ugc-1775016828920-528968ac-aff1-43a2-bc0f-aaa62f8b8ad8 (1).mp4",
-    poster: "/ugc/ugc-1.jpg",
+    src: media("/final-ugc-1775016828920-528968ac-aff1-43a2-bc0f-aaa62f8b8ad8 (1).mp4"),
+    poster: media("/ugc/ugc-1.jpg"),
     label: "street · summer heat",
   },
-  { src: "/ugc-video (5).mp4", poster: "/ugc/ugc-2.jpg", label: "vanity · get ready with me" },
+  { src: media("/ugc-video (5).mp4"), poster: media("/ugc/ugc-2.jpg"), label: "vanity · get ready with me" },
   {
-    src: "/final-ugc-1775019503338-e9f3798b-1782-4d2b-9c29-d917b595f73c.mp4",
-    poster: "/ugc/ugc-3.jpg",
+    src: media("/final-ugc-1775019503338-e9f3798b-1782-4d2b-9c29-d917b595f73c.mp4"),
+    poster: media("/ugc/ugc-3.jpg"),
     label: "desk · snack break",
   },
 ];
@@ -66,7 +67,7 @@ const PROJECTS: Project[] = [
       { label: "Visit clep.abstraklabs.com", href: "https://clep.abstraklabs.com" },
       { label: "GitHub repo", href: "https://github.com/techwarq/clep-video-automations" },
     ],
-    media: { kind: "video", src: "/clep-demo.mp4", poster: "/clep-demo.jpg" },
+    media: { kind: "video", src: media("/clep-demo.mp4"), poster: media("/clep-demo.jpg") },
   },
   {
     id: "ailens",
@@ -88,7 +89,7 @@ const PROJECTS: Project[] = [
       { label: "pip install ailens-evals", href: "https://pypi.org/project/ailens-evals/" },
       { label: "GitHub repo", href: "https://github.com/techwarq/ai-lens" },
     ],
-    media: { kind: "video", src: "/ailens-demo.mp4", poster: "/ailens-demo.jpg" },
+    media: { kind: "video", src: media("/ailens-demo.mp4"), poster: media("/ailens-demo.jpg") },
   },
   {
     id: "ugc",
@@ -125,7 +126,7 @@ const PROJECTS: Project[] = [
     ],
     tech: ["Python", "FastAPI", "Qwen / OpenRouter", "Qdrant", "Temporal"],
     cta: [{ label: "GitHub repo", href: "https://github.com/techwarq/Edith" }],
-    media: { kind: "video", src: "/edith-demo.mp4", poster: "/edith-demo.jpg" },
+    media: { kind: "video", src: media("/edith-demo.mp4"), poster: media("/edith-demo.jpg") },
     win: {
       intro: "gave my personal agent Eddy a brain and ran it on mem0's own locomo benchmark",
       scores: [
@@ -134,7 +135,7 @@ const PROJECTS: Project[] = [
       ],
       lines: ["beats mem0 on reasoning, 86% vs 77%", "whole run: $0.84"],
       aside: "if i use opus 5.5 it perform way better i guessss",
-      img: "/edith-locomo.png",
+      img: media("/edith-locomo.png"),
     },
   },
 ];
@@ -1528,7 +1529,7 @@ export default function Home() {
               <div className="frame">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/hero-cloud-reader.jpg"
+                  src={media("/hero-cloud-reader.jpg")}
                   alt="A man in a hat lying on a cloud, reading a book against a blue sky"
                 />
               </div>
@@ -1728,11 +1729,11 @@ export default function Home() {
             <div className="folder-back" />
             <div className="polaroid ph-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/clep-demo.jpg" alt="" />
+              <img src={media("/clep-demo.jpg")} alt="" />
             </div>
             <div className="polaroid ph-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/ugc/ugc-2.jpg" alt="" />
+              <img src={media("/ugc/ugc-2.jpg")} alt="" />
             </div>
             <span className="tape tape-1" />
             <svg className="clip" viewBox="0 0 24 60">
@@ -1747,7 +1748,7 @@ export default function Home() {
             <div className="folder-front" />
             <div className="polaroid ph-cafe">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/collage/cafe.jpg" alt="" />
+              <img src={media("/collage/cafe.jpg")} alt="" />
               <span>rainy day, still shipping</span>
             </div>
             <div className="postcard">
@@ -1760,7 +1761,7 @@ export default function Home() {
               <div className="pc-r">
                 <div className="stamp-ph">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/collage/cafe.jpg" alt="" />
+                  <img src={media("/collage/cafe.jpg")} alt="" />
                 </div>
                 <i />
                 <i />

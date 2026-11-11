@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { media } from "@/lib/media";
 import "./globals.css";
+
+const PREVIEW = {
+  url: media("/og-1.jpg"),
+  width: 1200,
+  height: 630,
+  alt: "Sonali Nayak — Let's work on ambitious things together. A man reads a book on a cloud against a blue sky.",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.techwarq.space"),
@@ -12,11 +20,13 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "techwarq",
     type: "website",
+    images: [PREVIEW],
   },
   twitter: {
     card: "summary_large_image",
     title: "Sonali Nayak — Let's work on ambitious things together",
     description: "Fullstack & AI engineer building agents that do real work.",
+    images: [PREVIEW],
   },
 };
 

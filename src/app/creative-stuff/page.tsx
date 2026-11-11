@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { media } from "@/lib/media";
 
 /* ------------------------------------------------------------------ */
 /* DATA                                                                 */
@@ -18,36 +19,36 @@ interface Reel {
 
 // Mixed so portrait and landscape cuts interleave in the masonry.
 const REELS: Reel[] = [
-  { src: "/creative/launch-truemile.mp4", poster: "/creative/launch-truemile.jpg", title: "TrueMile", group: "launch", note: "The product, told as a journey." },
-  { src: "/creative/reel-48-hours.mp4", poster: "/creative/reel-48-hours.jpg", title: "48 Hours #01", group: "reels", tall: true, note: "One thing, 48 hours." },
-  { src: "/creative/ad-pendant-hands.mp4", poster: "/creative/ad-pendant-hands.jpg", title: "pendant, in hand", group: "ads" },
-  { src: "/final-ugc-1775016828920-528968ac-aff1-43a2-bc0f-aaa62f8b8ad8 (1).mp4", poster: "/ugc/ugc-1.jpg", title: "street · summer heat", group: "ugc", tall: true },
-  { src: "/creative/launch-maritime.mp4", poster: "/creative/launch-maritime.jpg", title: "Maritime", group: "launch", note: "An agent's story at sea." },
-  { src: "/creative/reel-build-until-they-notice.mp4", poster: "/creative/reel-build-until-they-notice.jpg", title: "Build until they notice", group: "reels", tall: true, note: "A founder, heads down." },
-  { src: "/creative/launch-clep-motion-ui.mp4", poster: "/creative/launch-clep-motion-ui.jpg", title: "Clep", group: "launch", note: "From idea to product, in one take." },
-  { src: "/creative/ad-bridal.mp4", poster: "/creative/ad-bridal.jpg", title: "bridal jewellery", group: "ads", tall: true },
-  { src: "/creative/clep-editorial.mp4", poster: "/creative/clep-editorial.jpg", title: "editorial template", group: "clep" },
-  { src: "/creative/reel-my-story.mp4", poster: "/creative/reel-my-story.jpg", title: "My story, 16 → 22", group: "reels", tall: true, note: "Six years in a minute." },
-  { src: "/creative/ad-sneaker.mp4", poster: "/creative/ad-sneaker.jpg", title: "sneaker, in motion", group: "ads" },
-  { src: "/creative/launch-talo-anime.mp4", poster: "/creative/launch-talo-anime.jpg", title: "Talo", group: "launch", note: "A launch drawn like a comic." },
-  { src: "/creative/ugc-college.mp4", poster: "/creative/ugc-college.jpg", title: "college corridor", group: "ugc", tall: true },
-  { src: "/creative/launch-notch.mp4", poster: "/creative/launch-notch.jpg", title: "Notch", group: "launch", note: "Your Mac's notch, finally useful." },
-  { src: "/creative/reel-antimattr-yc.mp4", poster: "/creative/reel-antimattr-yc.jpg", title: "A week at YC", group: "reels", tall: true, note: "Startup life, up close." },
-  { src: "/creative/clep-doc-convert.mp4", poster: "/creative/clep-doc-convert.jpg", title: "PDF in, Doc out", group: "clep" },
-  { src: "/creative/launch-truecaller.mp4", poster: "/creative/launch-truecaller.jpg", title: "Truecaller Business Chat", group: "launch", note: "From unread to answered." },
-  { src: "/ugc-video (5).mp4", poster: "/ugc/ugc-2.jpg", title: "vanity · get ready with me", group: "ugc", tall: true },
-  { src: "/creative/clep-phone-chat.mp4", poster: "/creative/clep-phone-chat.jpg", title: "phone chat template", group: "clep" },
-  { src: "/creative/reel-exosat.mp4", poster: "/creative/reel-exosat.jpg", title: "Exosat", group: "reels", tall: true, note: "Your phone dies. The fix is overhead." },
-  { src: "/creative/ad-pendant-dark.mp4", poster: "/creative/ad-pendant-dark.jpg", title: "pendant, on black", group: "ads" },
-  { src: "/creative/launch-teaser.mp4", poster: "/creative/launch-teaser.jpg", title: "Prismo 2", group: "launch", note: "Ten seconds, on the beat." },
-  { src: "/creative/clep-feature-film.mp4", poster: "/creative/clep-feature-film.jpg", title: "feature film template", group: "clep" },
-  { src: "/creative/explainer-qwen-deepseek.mp4", poster: "/creative/explainer-qwen-deepseek.jpg", title: "Qwen vs DeepSeek", group: "reels", tall: true, note: "Two models, one question." },
-  { src: "/creative/film-48-hours-rules-16x9.mp4", poster: "/creative/film-48-hours-rules-16x9.jpg", title: "48 Hours: The Rules", group: "launch", note: "The same story, cut wide." },
-  { src: "/final-ugc-1775019503338-e9f3798b-1782-4d2b-9c29-d917b595f73c.mp4", poster: "/ugc/ugc-3.jpg", title: "desk · snack break", group: "ugc", tall: true },
-  { src: "/creative/clep-hero-story.mp4", poster: "/creative/clep-hero-story.jpg", title: "hero story template", group: "clep" },
-  { src: "/creative/reel-48-hours-rules.mp4", poster: "/creative/reel-48-hours-rules.jpg", title: "48 Hours: The Rules", group: "reels", tall: true, note: "No moving the goalpost." },
-  { src: "/creative/clep-agent-run.mp4", poster: "/creative/clep-agent-run.jpg", title: "agent run template", group: "clep" },
-  { src: "/creative/clep-dashboard.mp4", poster: "/creative/clep-dashboard.jpg", title: "product demo · dashboard", group: "clep" },
+  { src: media("/creative/launch-truemile.mp4"), poster: media("/creative/launch-truemile.jpg"), title: "TrueMile", group: "launch", note: "The product, told as a journey." },
+  { src: media("/creative/reel-48-hours.mp4"), poster: media("/creative/reel-48-hours.jpg"), title: "48 Hours #01", group: "reels", tall: true, note: "One thing, 48 hours." },
+  { src: media("/creative/ad-pendant-hands.mp4"), poster: media("/creative/ad-pendant-hands.jpg"), title: "pendant, in hand", group: "ads" },
+  { src: media("/final-ugc-1775016828920-528968ac-aff1-43a2-bc0f-aaa62f8b8ad8 (1).mp4"), poster: media("/ugc/ugc-1.jpg"), title: "street · summer heat", group: "ugc", tall: true },
+  { src: media("/creative/launch-maritime.mp4"), poster: media("/creative/launch-maritime.jpg"), title: "Maritime", group: "launch", note: "An agent's story at sea." },
+  { src: media("/creative/reel-build-until-they-notice.mp4"), poster: media("/creative/reel-build-until-they-notice.jpg"), title: "Build until they notice", group: "reels", tall: true, note: "A founder, heads down." },
+  { src: media("/creative/launch-clep-motion-ui.mp4"), poster: media("/creative/launch-clep-motion-ui.jpg"), title: "Clep", group: "launch", note: "From idea to product, in one take." },
+  { src: media("/creative/ad-bridal.mp4"), poster: media("/creative/ad-bridal.jpg"), title: "bridal jewellery", group: "ads", tall: true },
+  { src: media("/creative/clep-editorial.mp4"), poster: media("/creative/clep-editorial.jpg"), title: "editorial template", group: "clep" },
+  { src: media("/creative/reel-my-story.mp4"), poster: media("/creative/reel-my-story.jpg"), title: "My story, 16 → 22", group: "reels", tall: true, note: "Six years in a minute." },
+  { src: media("/creative/ad-sneaker.mp4"), poster: media("/creative/ad-sneaker.jpg"), title: "sneaker, in motion", group: "ads" },
+  { src: media("/creative/launch-talo-anime.mp4"), poster: media("/creative/launch-talo-anime.jpg"), title: "Talo", group: "launch", note: "A launch drawn like a comic." },
+  { src: media("/creative/ugc-college.mp4"), poster: media("/creative/ugc-college.jpg"), title: "college corridor", group: "ugc", tall: true },
+  { src: media("/creative/launch-notch.mp4"), poster: media("/creative/launch-notch.jpg"), title: "Notch", group: "launch", note: "Your Mac's notch, finally useful." },
+  { src: media("/creative/reel-antimattr-yc.mp4"), poster: media("/creative/reel-antimattr-yc.jpg"), title: "A week at YC", group: "reels", tall: true, note: "Startup life, up close." },
+  { src: media("/creative/clep-doc-convert.mp4"), poster: media("/creative/clep-doc-convert.jpg"), title: "PDF in, Doc out", group: "clep" },
+  { src: media("/creative/launch-truecaller.mp4"), poster: media("/creative/launch-truecaller.jpg"), title: "Truecaller Business Chat", group: "launch", note: "From unread to answered." },
+  { src: media("/ugc-video (5).mp4"), poster: media("/ugc/ugc-2.jpg"), title: "vanity · get ready with me", group: "ugc", tall: true },
+  { src: media("/creative/clep-phone-chat.mp4"), poster: media("/creative/clep-phone-chat.jpg"), title: "phone chat template", group: "clep" },
+  { src: media("/creative/reel-exosat.mp4"), poster: media("/creative/reel-exosat.jpg"), title: "Exosat", group: "reels", tall: true, note: "Your phone dies. The fix is overhead." },
+  { src: media("/creative/ad-pendant-dark.mp4"), poster: media("/creative/ad-pendant-dark.jpg"), title: "pendant, on black", group: "ads" },
+  { src: media("/creative/launch-teaser.mp4"), poster: media("/creative/launch-teaser.jpg"), title: "Prismo 2", group: "launch", note: "Ten seconds, on the beat." },
+  { src: media("/creative/clep-feature-film.mp4"), poster: media("/creative/clep-feature-film.jpg"), title: "feature film template", group: "clep" },
+  { src: media("/creative/explainer-qwen-deepseek.mp4"), poster: media("/creative/explainer-qwen-deepseek.jpg"), title: "Qwen vs DeepSeek", group: "reels", tall: true, note: "Two models, one question." },
+  { src: media("/creative/film-48-hours-rules-16x9.mp4"), poster: media("/creative/film-48-hours-rules-16x9.jpg"), title: "48 Hours: The Rules", group: "launch", note: "The same story, cut wide." },
+  { src: media("/final-ugc-1775019503338-e9f3798b-1782-4d2b-9c29-d917b595f73c.mp4"), poster: media("/ugc/ugc-3.jpg"), title: "desk · snack break", group: "ugc", tall: true },
+  { src: media("/creative/clep-hero-story.mp4"), poster: media("/creative/clep-hero-story.jpg"), title: "hero story template", group: "clep" },
+  { src: media("/creative/reel-48-hours-rules.mp4"), poster: media("/creative/reel-48-hours-rules.jpg"), title: "48 Hours: The Rules", group: "reels", tall: true, note: "No moving the goalpost." },
+  { src: media("/creative/clep-agent-run.mp4"), poster: media("/creative/clep-agent-run.jpg"), title: "agent run template", group: "clep" },
+  { src: media("/creative/clep-dashboard.mp4"), poster: media("/creative/clep-dashboard.jpg"), title: "product demo · dashboard", group: "clep" },
 ];
 
 const REEL_GROUPS = [

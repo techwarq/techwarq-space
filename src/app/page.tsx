@@ -51,7 +51,7 @@ const PROJECTS: Project[] = [
   {
     id: "clep",
     name: "Clep",
-    meta: "2026 · clep.abstraklabs.com",
+    meta: "2026 · useclep.live",
     lead: "Most recently, I started clep: paste your site, describe the video, and get a studio-grade launch video in your brand ↓",
     tag: "launch your product every day",
     desc: "launch videos are slow and expensive, so most teams skip them. clep reads your product, writes the script, and renders motion in your brand. your code already knows what each feature does, so clep starts there.",
@@ -64,10 +64,28 @@ const PROJECTS: Project[] = [
     ],
     tech: ["Next.js", "TypeScript", "Cloudflare Workers", "Claude Code skill", "Vercel"],
     cta: [
-      { label: "Visit clep.abstraklabs.com", href: "https://clep.abstraklabs.com" },
+      { label: "Visit useclep.live", href: "https://useclep.live" },
       { label: "GitHub repo", href: "https://github.com/techwarq/clep-video-automations" },
     ],
     media: { kind: "video", src: media("/clep-demo.mp4"), poster: media("/clep-demo.jpg") },
+  },
+  {
+    id: "sololaunch",
+    name: "sololaunch",
+    meta: "2026 · sololaunch.xyz",
+    lead: "Then I built sololaunch, so solo founders stop guessing who to sell to ↓",
+    tag: "find who wants what you sell this week",
+    desc: "your ai finds who wants what you sell this week, shows you the post where they asked, and drafts a reply in your voice. buyers, not raw leads.",
+    features: [
+      "19 channels — scans reddit, hacker news, product hunt, google maps, linkedin and more for buyer intent.",
+      "ranked by fit — prospects are prioritized by real need and the ability to pay.",
+      "drafts in your voice — every pitch links back to the post where they asked.",
+      "you stay in control — nothing sends without your approval.",
+      "works where you work — an mcp plugin for claude, chatgpt, cursor, codex, gemini and more, with browser sign-in and no api keys to paste.",
+    ],
+    tech: ["MCP", "treg", "monid", "Apollo", "Dodo Payments"],
+    cta: [{ label: "Visit sololaunch.xyz", href: "https://sololaunch.xyz" }],
+    media: { kind: "video", src: media("/sololaunch-demo.mp4"), poster: media("/sololaunch-demo.jpg") },
   },
   {
     id: "ailens",
@@ -1593,8 +1611,8 @@ export default function Home() {
                 the thinking, and make the agents better.
               </p>
               <p className="sec-sub">
-                Lately that means video agents, evals for AI apps, and a personal AI that remembers
-                me. Here are four of them.
+                Lately that means video agents, a buyer finder for solo founders, evals for AI apps,
+                and a personal AI that remembers me. Here are five of them.
               </p>
             </div>
           </div>
